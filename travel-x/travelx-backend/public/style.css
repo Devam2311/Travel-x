@@ -1,0 +1,442 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+:root{
+    --orange:#ffa500
+}
+
+*{
+    font-family: "Nunito", sans-serif;
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+    text-transform: capitalize;
+    outline: none; border: none;
+    text-decoration: none;
+    transition: all .2s linear;
+}
+
+::selection{
+    background:var(--orange);
+    color: #fff;
+}
+
+html{
+    font-size: 62.5;
+    overflow-x: hidden;
+    scroll-padding-top: 6rem;
+    scroll-behavior: smooth;
+}
+section{
+    padding: 1rem;
+}
+.heading{
+    text-align: center;
+    padding: 1rem 0
+}
+.heading span{
+    font-size: 2rem;
+    background: rgba(255,165,0,.2);
+    color: var(--orange);
+    border-radius: .5rem;
+    padding: 1rem 1rem;
+}
+.heading span.space{
+    background: none;
+}
+.btn{
+    display: inline-block;
+    margin-top: 1rem;
+    background: var(--orange);
+    color: #fff;
+    padding: .7rem .6rem;
+    border: 1rem solid var(--orange);
+    cursor: pointer;
+}
+.btn:hover{
+    background: rgba(0,0,0,.7);
+    color: var(--orange);
+}
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: #333;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 9%;
+}
+
+header .logo{
+    font-size: 2.5rem;
+    font-weight: bolder;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+header .logo span{
+ color:var(--orange) ;
+}
+
+header .navbar a{
+    color: #fff;
+    font-size: 1rem;
+    margin: 0 .8rem;
+}
+
+header .navbar a:hover{
+    color: var(--orange);
+}
+
+header .icons i{
+    font-size: 1.5rem;
+    color: #fff;
+    cursor: pointer;
+    margin-right: 1rem;
+}
+header .icons i:hover{
+    color: var(--orange);
+}
+header .search-bar-container{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: .1rem 1rem;
+    background: #333;
+    border-top: 1rem soild rgba(255,255,255,.7);
+    display: flex;
+    align-items: center;
+    z-index: 1001;
+    clip-path: polygon(0 0,100% 0,100% 0,0 0);
+}
+
+header .search-bar-container #search-bar{
+    width: 100%;
+    padding: .5rem;
+    text-transform: none;
+    color: #333;
+    font-size: 1rem;
+    border-radius: .7rem;
+}
+header .search-bar-container label{
+    color: #fff;
+    cursor: pointer;
+    font-size: 2rem;
+    margin-left: 1rem;
+}
+header .search-bar-container label:hover{
+    color: var(--orange);
+}
+.login-form-container{
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000;
+    min-height: 100vh;
+    width: 100%;
+    background: rgba(0,0,0,.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.login-form-container form{
+    margin: 2rem;
+    padding: 1.5rem 2rem;
+    border-radius: .5rem;
+    background:#fff;
+    width: 50rem;
+}
+.login-form-container.active{
+    top: 0;
+}
+.login-form-container form h3{
+ font-size: 3rem;
+ color: #444;
+ text-transform: uppercase;
+ text-align: center;
+ padding: 1rem 0;
+}
+.login-form-container form .box{
+    width: 100%;
+    padding: .5rem;
+    font-size: 1rem;
+    color: #333;
+    margin: 1rem 0;
+    border: .7rem solid rgba(0,0,0,.3);
+    text-transform: none;
+}
+.login-form-container form .box:focus{
+    border-color: var(--orange);
+}
+.login-form-container form #remember{
+    margin: 1rem 0;
+}
+.login-form-container form label{
+    font-size: 1rem;
+}
+.login-form-container form .btn{
+    display: block;
+    width: 100%;
+}
+.login-form-container form p{
+    padding: 1rem 0;
+    font-size: .7rem;
+    color: #666;
+}
+.login-form-container form p a{
+    color: var(--orange);
+}
+.login-form-container form p a:hover{
+    color: #333;
+}
+.login-form-container #form-close{
+    position: absolute;
+    top: 1rem; right: 1rem;
+    font-size: 1rem;
+    color: #fff;
+    cursor: pointer;
+}
+.home{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-flow: column;
+    position: relative;
+    z-index: 0;
+}
+.home .content{
+    text-align: center;
+}
+.home ,content h3{
+    font-size: 2rem;
+    color: #fff;
+    text-transform: uppercase;
+    text-shadow: 0 .3rem .5rem rgba(0,0,0,.3);
+}
+.home .content p{
+    font-size: 1rem;
+    color: #fff;
+    padding: .5rem o;
+}
+.home a{
+    margin-left: 100px;
+    margin-top: 100px;
+}
+.home .video-container video{
+position: absolute;
+top: 0; left: 0;
+z-index: -1;
+height: 100%;
+width: 100%;
+object-fit: cover;
+}
+footer {
+    text-align: center;
+    padding: 10px;
+    background-color: #333;
+    color: #fff;
+    margin-top: 20px;
+  }
+.book .row{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.book .row .image{
+flex: 1 1 40rem;
+}
+.book .row .image img{
+   width: 80%;
+    }
+.book .row .form{
+    flex: 1 1 40rem;
+    padding: 1rem;
+    box-shadow: 0 1rem 1rem rgba(0,0,0,.1);
+    border-radius: 1rem;
+    }
+.book .row form .inputbox{
+        padding: .5rem 0;
+    }
+.book .row form .inputbox input{
+    width: 100%;
+    padding: 1rem;
+    border: 1rem soild rgba(0,0,0,.1);
+    font-size: 1rem;
+    color: #333;
+    text-transform: none;
+}   
+.book .row form .inputbox h3{
+    font-size: 1rem;
+    padding: 1rem 0;
+    color: #666;
+}
+.packages .box-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.packages .box-container .box{
+    flex: 1 1 30rem;
+    border-radius: .5rem;
+    overflow: hidden;
+    box-shadow: 0 1rem 2rem rgba(0,0,0,.1);
+}
+.packages .box-container .box img{
+    height: 25rem;
+    width: 100%;
+    object-fit: cover;
+}
+.packages .box-container .box .content{
+    padding: 1rem;
+}
+.packages .box-container .box .content h3{
+    font-size: 1rem;
+    color: #333;
+}
+.packages .box-container .box .content h3 i{
+    color:var(--orange);
+}
+.packages .box-container .box .content p{
+    font-size: 1rem;
+    color: #666;
+    padding: 1rem 0;
+}
+.packages .box-container .box .content .stars i{
+font-size: 1.2rem;
+color: var(--orange);
+}
+.packages .box-container .box .content .price{
+font-size: 1rem;
+color: #333;
+padding-top: .5rem;
+}
+.packages .box-container .box .content .price span{
+    color: #666;
+    font-size: 1rem;
+    text-decoration: line-through;
+}
+.vehicals{
+    font-size: 1rem;
+    text-align: center;
+    text-decoration: underline;
+}
+.vehicals a{
+    color:#333;
+}
+.vehicals a:hover{
+    color: var(--orange);
+}
+
+.places{
+    width: 80%;
+    margin: auto;
+    text-align: center;
+    padding-top: 100px;
+}
+.places p{
+    color: rgb(242, 177, 56);
+}
+.row{
+    margin-top: 5px;
+    display: flex;
+    justify-content: space-between;
+}
+.col{
+    flex-basis: 31%;
+    background: #fff;
+    border-radius: 10px;
+    margin-bottom: 5%;
+    padding: 20px 12px;
+    box-sizing: border-box;
+    transition: 0.5s;
+    color: #fff;
+}
+.col img{
+    border-radius: 10px;
+}
+.places h3{
+    text-align: center;
+    color: var(--orange);
+    font-weight: 600;
+    margin: 10px 0;
+}
+.col:hover{
+    box-shadow:0 0 20px 0px rgba(0,0,0,0.7);
+} 
+   
+.review{
+    width: 80%;
+    margin: auto;
+    padding-top: 100px;
+    text-align: center;
+}
+.testimonial-col{
+    flex-basis: 44%;
+    border-radius: 10px;
+    margin-bottom: 5%;
+    text-align: left;
+    background: var(--orange);
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+}
+.testimonial-col img{
+    height: 40px;
+    border-radius: 50%;
+    padding: 5px;
+}
+.testimonial-col p{
+    padding: 0;
+}
+.testimonial-col h3{
+    margin-top: 15px;
+    text-align: left;
+}
+.contact{
+    width: 100%;
+    text-align: center;
+    padding: 30px 0;
+}
+.contact h4{
+    margin-bottom: 25px;
+    margin-top: 20px;
+    font-weight: 600;
+}
+.rec{
+    text-align: center;
+    
+
+}
+
+@media (max-width:1200px){
+    html{
+        font-size: 55%;
+    }
+}
+@media (max-width:991px){
+header{
+    padding:1rem
+}
+section{
+    padding:1rem
+}
+}
+@media (max-width:768px){
+   #menu-bar{
+    display: initial;
+   }
+     header .navbar{
+        position: absolute;
+        top: 100%; right: 0;left: 0;
+        background: #333;
+        border-top: .1rem soild rgba(255,255,255,.7);
+        padding: .7rem .7rem; 
+    }
+    }
+    .heading span{
+        font-size: 1.5rem;
+    }
+   

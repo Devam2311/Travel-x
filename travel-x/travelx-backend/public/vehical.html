@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking</title>
+    <style>
+
+
+
+        .book {
+            color: orange;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #333;
+            color: #fff;
+            margin-top: 20px;
+        }
+        .heading{
+             text-align: center;
+        }
+
+        .heading span {
+            font-size: 2rem;
+            background: rgba(255, 165, 0, .2);
+            color: var(--orange);
+            border-radius: .5rem;
+            padding: 1rem 1rem;
+        }
+
+        .heading span.space {
+            background: none;
+        }
+
+        .vehicals {
+            font-size: 1rem;
+            text-align: center;
+            text-decoration: underline;
+        }
+
+        .vehicals a {
+            color: #333;
+        }
+
+        .vehicals a:hover {
+            color: var(--orange);
+        }
+
+        .home {
+            text-align: center;
+        }
+
+        .agents {
+            padding: 20px;
+        }
+
+        .agent-row {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .agent-card {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 10px;
+            width: 45%;
+            text-align: center;
+        }
+
+        .agent-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .agent-card h2 {
+            color: #0073e6;
+            margin: 10px 0 5px;
+        }
+
+        .agent-card p {
+            font-size: 0.9rem;
+        }
+
+        .agent-card h3 {
+            margin-top: 15px;
+            color: #333;
+        }
+
+        .agent-card ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .agent-card li {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .tra-agent {
+            text-align: center;
+            text-decoration: underline;
+            color: orange;
+        }
+    </style>
+</head>
+
+<body>
+
+   
+    <section class="book">
+        <h1 class="heading">
+            <span>v</span>
+            <span>e</span>
+            <span>h</span>
+            <span>i</span>
+            <span>c</span>
+            <span>a</span>
+            <span>l</span>
+            <span>s</span>
+        </h1>
+        <section class="vehical" id="vehical">
+
+            <div class="vehicals">
+                <div>
+                    <a href="https://www.indianrail.gov.in/enquiry/SEAT/SeatAvailability.html?locale=en">go with
+                        train</a>
+                </div>
+                <div>
+                    <a href="https://www.redbus.in/">go with bus</a>
+                </div>
+                <div>
+                    <a
+                        href="https://www.tripodeal.com/flight-deal?utm_source=bing&msclkid=44071fa6bc6a19dafe8a7892a7a5499f">go
+                        with
+                        flight</a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- <section class="book">
+
+            <div class="rec">
+                <label for="season">Choose railway/flights:</label>
+                <select id="season">
+                    <option value="railway">railway</option>
+                    <option value="flight">flights</option>
+                </select>
+                <button class="btn" onclick="getRecommendations()">Get Recommendations</button>
+            </div>
+            <div id="recommendations">
+                <h2>Recommendations:</h2>
+                <ul id="places"></ul>
+            </div>
+        </section> -->
+
+        <div class="tra-agent">
+            <h1>Traveling Agent</h1>
+
+        </div>
+
+        <section class="agents">
+            <div class="agent-row">
+                <div class="agent-card">
+                    <img src="test-1 - Copy.jpg" alt="Agent 1">
+                    <h2>John Doe</h2>
+                    <p>Specialist in luxury vacations and exotic destinations.</p>
+                    <h3>Services:</h3>
+                    <ul>
+                        <li>insurance</li>
+                        <li>luggage insurance</li>
+                        <li>Tours insurance</li>
+                    </ul>
+                </div>
+                <div class="agent-card">
+                    <img src="test-3 - Copy.jpg" alt="Agent 2">
+                    <h2>Jane Smith</h2>
+                    <p>Adventure expert for thrill-seekers and nature lovers.</p>
+                    <h3>Services:</h3>
+                    <ul>
+                        <li>flight insurance</li>
+                        <li>Hiking insurance</li>
+                    </ul>
+                </div>
+            </div>
+
+
+
+
+
+        </section>
+
+
+
+
+        <div class="home">
+            <a href="ok.html" class="btn">Home</a>
+        </div>
+
+
+
+
+
+
+
+
+
+
+        <footer>
+            <p>© TravelX Booking.</p>
+        </footer>
+        <script>
+            async function getRecommendations() {
+                const season = document.getElementById('season').value;
+
+                try {
+                    const response = await fetch(`http://127.0.0.1:5000/recommend?season=${season}`);
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        const placesList = document.getElementById('places');
+                        placesList.innerHTML = '';
+                        data.recommendations.forEach(place => {
+                            const listItem = document.createElement('li');
+                            listItem.textContent = place;
+                            placesList.appendChild(listItem);
+                        });
+                    } else {
+                        alert(data.error);
+                    }
+                } catch (error) {
+                    alert('Error fetching recommendations. Please try again.');
+                }
+            }
+        </script>
+</body>
+
+</html>

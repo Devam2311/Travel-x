@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Train Status</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+        }
+        .result span {
+            display: block;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Live Train Status</h1>
+        <input type="text" id="trainNumber" placeholder="Enter Train Number" />
+        <input type="date" id="journeyDate" />
+        <button onclick="getLiveTrainStatus()">Get Train Status</button>
+        <div id="result" class="result">
+           
+        </div>
+    </div>
+
+    <script>
+
+const proxyUrl = 'https://cors-anywhere.herokuapp.com/';
+const apiUrl = `http://indianrailapi.com/api/v2/livetrainstatus/apikey/${apiKey}/trainnumber/${trainNumber}/date/${formattedDate}/`;
+
+const response = await fetch(proxyUrl + apiUrl);
+
+
+
+        async function getLiveTrainStatus() {
+            const apiKey = 'http://indianrailapi.com/api/v2/livetrainstatus/apikey/123456/trainnumber/12345/date/20250101/
+'; 
+            const trainNumber = document.getElementById('trainNumber').value;
+            const journeyDate = document.getElementById('journeyDate').value;
+
+            if (!trainNumber || !journeyDate) {
+                alert('Please enter both train number and date.');
+                return;
+            }
+
+            const formattedDate = journeyDate.replace(/-/g, ''); 
+            const apiUrl = `http://indianrailapi.com/api/v2/livetrainstatus/apikey/${apiKey}/trainnumber/${trainNumber}/date/${formattedDate}/`;
+
+            try {
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+
+                const resultDiv = document.getElementById('result');
+                resultDiv.innerHTML = '';
+
+                if (data && data.Status && data.Status === 'SUCCESS') {
+                    resultDiv.innerHTML += `<span>Train Name: ${data.TrainName}</span>`;
+                    resultDiv.innerHTML += `<span>Train Number: ${data.TrainNumber}</span>`;
+                    resultDiv.innerHTML += `<span>Current Status: ${data.CurrentStation.StationName} (${data.CurrentStation.ArrivalStatus})</span>`;
+                    resultDiv.innerHTML += `<span>Last Updated: ${data.CurrentStation.LastUpdatedTime}</span>`;
+                } else {
+                    resultDiv.innerHTML = 'Train status not available.';
+                }
+            } catch (error) {
+                console.error('Error fetching train data:', error);
+                document.getElementById('result').innerHTML = 'An error occurred while fetching train status.';
+            }
+        }
+    </script>
+</body>
+</html>

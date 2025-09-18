@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hotel for stay</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+:root{
+    --orange:#ffa500
+}
+*{
+    font-family: "Nunito", sans-serif;
+}
+
+.heading{
+    text-align: center;
+    padding: 1rem 0
+}
+.heading span{
+    font-size: 2rem;
+    background: rgba(255,165,0,.2);
+    color: var(--orange);
+    border-radius: .5rem;
+    padding: 1rem 1rem;
+}
+.heading span.space{
+    background: none;
+}
+
+.hotel img:hover{
+    box-shadow:0 0 20px 0px rgba(0,0,0,0.7);
+}
+
+.hotel{
+    width: 80%;
+    margin: auto;
+    text-align: center;
+    padding-top: 100px;
+}
+.hotel p{
+    color: rgb(242, 177, 56);
+}
+.row{
+    margin-top: 5px;
+    display: flex;
+    justify-content: space-between;
+}
+.col{
+    flex-basis: 31%;
+    background: #fff;
+    border-radius: 10px;
+    margin-bottom: 5%;
+    padding: 20px 12px;
+    box-sizing: border-box;
+    transition: 0.5s;
+    color: #fff;
+}
+.col img{
+    border-radius: 10px;
+}
+.hotel h3{
+    text-align: center;
+    color: var(--orange);
+    font-weight: 600;
+    margin: 10px 0;
+}
+.col:hover{
+    box-shadow:0 0 20px 0pxrgba(0,0,0,0.7);
+} 
+
+.review{
+    width: 80%;
+    margin: auto;
+    padding-top: 100px;
+    text-align: center;
+}
+.testimonial-col{
+    flex-basis: 44%;
+    border-radius: 10px;
+    margin-bottom: 5%;
+    text-align: left;
+    background: var(--orange);
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+}
+.testimonial-col img{
+    height: 40px;
+    border-radius: 50%;
+    padding: 5px;
+}
+.testimonial-col p{
+    padding: 0;
+}
+.testimonial-col h3{
+    margin-top: 15px;
+    text-align: left;
+}
+.submit{
+    text-align: center;
+}
+.submit:hover{
+    color: var(--orange);
+}
+
+footer {
+  text-align: center;
+  padding: 10px;
+  background-color: #333;
+  color: #fff;
+  margin-top: 20px;
+}
+.home{
+  text-align: center;
+}
+
+.btn{
+  color: var(--orange);
+  padding: 10px;
+}
+.btn:hover{
+  text-decoration: underline;
+}
+
+    </style>
+</head>
+<body>
+    <section class="packages" id="packages">
+        <h1 class="heading">
+          <span>p</span>
+          <span>a</span>
+          <span>c</span>
+          <span>k</span>
+          <span>a</span>
+          <span>g</span>
+          <span>e</span>
+          <span>s</span>
+        </h1>
+        <form action="http://localhost:3000/book" method="POST">
+  <div class="hotel">
+    <div class="row">
+        <div class="col">
+        <img src="2a61cd38_z-220223721.jpg" alt="" width="400">
+        <p>3-Day and 2-nights offer lunch/dinner include.<br>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+           </p>
+        <input type="radio" name="package" value="7-Day and 6-Nights Offer" required>
+    <label>BOOK NOW</label>
+   </div>
+
+   <div class="col">
+    <img src="14-156331684.jpg" alt="" width="390">
+    <p>10-day holiday pack provied best room and staf lunch/dinner not include.<br>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="far fa-star"></i>
+       </p>
+       <input type="radio" name="package" value="5-Day and 4-Nights Offer" required>
+    <label>BOOK NOW</label>
+
+ </div>
+</div>
+
+
+ <div class="row">
+        <div class="col">
+        <img src="R.jpg" alt="" width="390">
+        <p>5-day 4-night holiday pack elit member discound/offers.<br>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="far fa-star"></i>
+           </p>
+          <input type="radio" name="package" value="10-Day and 9-Nights Offer" required>
+    <label>BOOK NOW</label>
+    
+     </div>
+
+     <div class="col">
+        <img src="8865362-4097445119.jpg" alt="" width="390">
+        <p>7-day/night offer with pool,lunch/dinner include.<br>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="far fa-star"></i>
+           </p>
+           <input type="radio" name="package" value="2-Day and 1-Nights Offer" required>
+    <label>BOOK NOW</label>
+     </div>
+    </div>
+
+    <div class="row">
+        <div class="col">
+        <img src="Kumarakom-2334129132.jpg" alt="" width="400">
+        <p>enjoy the 15-day pack with car and guide.<br>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+           </p>
+       <input type="radio" name="package" value="15-Day and 14-Nights Offer" required>
+    <label>BOOK NOW</label>
+   </div>
+
+   <div class="col">
+    <img src="kumarakom-lake-resort-1-1648361558.jpg" alt="" width="390">
+    <p>discount on membership 12-day packeg with club in hotel.<br>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+       </p>
+       <input type="radio" name="package" value="9-Day and 8-Nights Offer" required>
+    <label>BOOK NOW</label>
+ </div>
+</div>
+
+<div class="row">
+    <div class="col">
+    <img src="Aman-I-Khas-Resort_5th-Mar-4176569247.jpg" alt="" width="400">
+    <p>elit offer 10-day with game-zone and pool and club.<br>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="far fa-star"></i>
+       </p>
+    <input type="radio" name="package" value="12-Day and 11-Nights Offer" required>
+    <label>BOOK NOW</label>
+</div>
+
+<div class="col">
+<img src="Luxury-Hotels-in-India-1925080822.jpg" alt="" width="390">
+<p>beautiful view 7-day packeg with play-zone.<br>
+    <i class="fas fa-star"></i>
+    <i class="fas fa-star"></i>
+    <i class="fas fa-star"></i>
+    <i class="fas fa-star"></i>
+    <i class="far fa-star"></i>
+   </p>
+   <input type="radio" name="package" value="20-Day and 19-Nights Offer" required>
+    <label>BOOK NOW</label>
+
+</div>
+</div>
+     
+<div class="row">
+    <div class="col">
+    <img src="overview-2-2126115312.jpg" alt="" width="390">
+    <p>pool and club zone with 12-day packeg grabe now.<br>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+       </p>
+    <input type="radio" name="package" value="5-Day and 5-Nights Offer" required>
+    <label>BOOK NOW</label>
+</div>
+
+<div class="col">
+<img src="The-Khyber-Himalayan-Resort-Spa-Gulmarg-3772716959.jpg" alt="" width="390">
+<p>10-day packeg with free taxi lunch/dinner include.<br>
+    <i class="fas fa-star"></i>
+    <i class="fas fa-star"></i>
+    <i class="fas fa-star"></i>
+    <i class="fas fa-star"></i>
+    <i class="fas fa-star"></i>
+   </p>
+  <input type="radio" name="package" value="9-Day and 2-Nights Offer" required>
+    <label>BOOK NOW</label>
+
+</div>
+</div>
+
+<div class="submit">
+     
+ </div>
+
+
+</div>
+</form>
+</section>
+
+<section class="review" id="review">
+    <h1 class="heading">
+      <span>r</span>
+      <span>e</span>
+      <span>v</span>
+      <span>i</span>
+      <span>e</span>
+      <span>w</span>
+    </h1>
+  </section>
+    <div class="row">
+    <div class="testimonial-col">
+      <img src="test-1 - Copy.jpg">
+     <div>
+      <h3> mr.david</h3>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim, sapiente! Saepe praesentium ut est nulla.</p>
+      <div class="stars">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="far fa-star"></i>
+      </div>
+     </div>
+    </div>
+  
+    <div class="testimonial-col">
+  
+      <img src="test-3 - Copy.jpg">
+     <div>
+      <h3>yor forgner</h3>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim, sapiente! Saepe praesentium ut est nulla.</p>
+      <div class="stars">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+     </div>
+    </div>
+  </div>
+  <div class="submit" style="color: black; text-align: center;">
+  <button onclick="saveHotelPackage()">Save Hotel Booking</button>
+</div>
+<input type="submit">
+
+  <div class="home">
+    <a href="ok.html" class="btn">Home</a>
+   </div>
+        <footer>
+          <p>© TravelX hotel list.</p>
+        </footer>
+
+      <script>
+  function saveHotelPackage() {
+    const selectedPackage = document.querySelector('input[name="hotelPackage"]:checked');
+    if (!selectedPackage) {
+      alert("Please select a hotel package.");
+      return;
+    }
+
+    const packageName = selectedPackage.value;
+    localStorage.setItem("hotelPackage", packageName);
+    alert("Hotel package saved to localStorage!");
+  }
+</script>
+
+      </body>
+      </html>
+      
